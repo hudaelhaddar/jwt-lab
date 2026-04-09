@@ -1,21 +1,8 @@
-/**
- * verify-token.js — Verify a JWT with correct and wrong secrets
- *
- * TODO: Complete the steps below to verify JSON Web Tokens.
- *
- * When finished, run: node verify-token.js
- *
- * Expected output:
- *   - Token verified successfully with correct secret
- *   - Token rejected with wrong secret
- *   - Token decoded WITHOUT verification (showing the danger of jwt.decode)
- */
-
 const jwt = require('jsonwebtoken')
 
-const SECRET = 'your-secret-here'
+const SECRET = 'my-super-secret-key-2024'
 
-// 1. Create a token (simulating what happens at login)
+// First, create a token (simulating what happens at login)
 const token = jwt.sign(
   { userId: 42, email: 'student@gmu.edu', role: 'user' },
   SECRET,
@@ -25,10 +12,9 @@ const token = jwt.sign(
 console.log('Token created. Now verifying...')
 console.log()
 
-// 2. Verify with the CORRECT secret using jwt.verify(token, secret)
-//    Wrap in try/catch — verify throws an error if the token is invalid
+// Verify with the CORRECT secret
 try {
-  const decoded = null // TODO: Use jwt.verify() here
+  const decoded = jwt.verify(token, SECRET)
   console.log('✅ Token is VALID')
   console.log('Decoded:', decoded)
   console.log('User ID:', decoded.userId)
@@ -40,9 +26,9 @@ try {
 
 console.log()
 
-// 3. Try verifying with a WRONG secret — this should fail
+// Try verifying with a WRONG secret
 try {
-  // TODO: Call jwt.verify() with 'wrong-secret' instead of SECRET
+  const decoded = jwt.verify(token, 'wrong-secret')
   console.log('✅ Token is VALID')
 } catch (err) {
   console.log('❌ Wrong secret:', err.message)
@@ -50,8 +36,7 @@ try {
 
 console.log()
 
-// 4. Decode WITHOUT verifying using jwt.decode(token)
-//    This reads the payload but does NOT check the signature!
-const noVerify = null // TODO: Use jwt.decode() here
+// Decode WITHOUT verifying (anyone can do tshis — no secret needed)
+const noVerify = jwt.decode(token)
 console.log('Decoded without verification:', noVerify)
 console.log('⚠️  jwt.decode() does NOT check the signature!')
